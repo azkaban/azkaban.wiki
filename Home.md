@@ -1,0 +1,1 @@
+Welcome to the azkaban2 wiki!
