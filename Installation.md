@@ -29,9 +29,9 @@ Azkaban uses SSL socket connectors, which means a keystore will have to be avail
 Once a keystore file has been created, Azkaban must be given its location. Within _azkaban.properties_, the following properties should be overridden.
 * `jetty.keystore=keystore`
 * `jetty.password=password`
-* `jetty.keypassword=password'
-* `jetty.truststore=keystore'
-* `jetty.trustpassword=password'
+* `jetty.keypassword=password`
+* `jetty.truststore=keystore`
+* `jetty.trustpassword=password`
 
 ### Setting up the User Manager
 Azkaban has authentication and authorization
