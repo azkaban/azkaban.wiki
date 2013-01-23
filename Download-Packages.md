@@ -9,5 +9,5 @@ Please note that Azkaban2 is currently still in development and changes may occu
 ### Azkaban Executor Server
 [azkaban-executor-server-2.0.tar.gz](https://s3.amazonaws.com/azkaban2/azkaban2/2.0/azkaban-executor-server-2.0.tar.gz) _Uploaded Jan 23, 2013_
 
-### Azkaban MySQL Setup SQL scripts
+### Azkaban MySQL Setup Scripts
 [azkaban-sql-script-2.0.tar.gz](https://s3.amazonaws.com/azkaban2/azkaban2/2.0/azkaban-sql-script-2.0.tar.gz) _Uploaded Jan 23, 2013_
