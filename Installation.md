@@ -27,11 +27,13 @@ In the conf dir, there should be several files:
 ### Setting up SSL
 Azkaban uses SSL socket connectors, which means a keystore will have to be available. You call follow the steps provided at this link ([http://docs.codehaus.org/display/JETTY/How+to+configure+SSL](http://docs.codehaus.org/display/JETTY/How+to+configure+SSL)) to create one.
 Once a keystore file has been created, Azkaban must be given its location and password. Within _azkaban.properties_, the following properties should be overridden.
-* `jetty.keystore=keystore`
-* `jetty.password=password`
-* `jetty.keypassword=password`
-* `jetty.truststore=keystore`
-* `jetty.trustpassword=password`
+````
+    jetty.keystore=keystore
+    jetty.password=password
+    jetty.keypassword=password
+    jetty.truststore=keystore
+    jetty.trustpassword=password
+````
 
 ### Setting up the UserManager
 Azkaban uses the UserManager to provide authentication and user roles.
@@ -48,3 +50,19 @@ The following is an example of the contents of the _azkaban-users.xml_ file.
 ````
 It is possible to override the UserManager to use other methods of authentication (i.e. DB, JNDI, Ldap etc) by including your own implementation of the _azkaban.user.UserManager_ interface and changing the _user.manager.class_ property.
 
+### Setting up the DB
+To point Azkaban web client to the MySQL instance, you will need to configure the following properties in _azkaban.properties_.
+
+````
+    database.type=mysql
+    mysql.port=3306
+    mysql.host=localhost
+    mysql.database=azkaban2
+    mysql.user=azkaban
+    mysql.password=azkaban
+    mysql.numconnections=100
+````
+Currently MySQL is the only data store type supported in Azkaban. So _database.type_ should always be _mysql_.
+
+### Setting up Web Client
+Azkaban allows various property changes. 
