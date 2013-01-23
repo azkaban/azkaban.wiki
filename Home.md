@@ -13,7 +13,7 @@ Here are a few listed features:
 * Project workspaces
 * Logging and auditing of workflow and jobs
 
-### Table of Contents
+### Wiki Navigation
 [Download Packages](Download Packages) - To download the latest Azkaban
 
 ### How we use it?
