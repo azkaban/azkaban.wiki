@@ -13,7 +13,8 @@ Here are a few listed features:
 * Project workspaces
 * Logging and auditing of workflow and jobs
 
-### Download Packages
+### Table of Contents
+[Download Packages](Download Packages) - To download the latest Azkaban
 
 ### How we use it?
 Azkaban has been running at LinkedIn since 2009. 
