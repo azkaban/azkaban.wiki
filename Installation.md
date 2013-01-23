@@ -27,11 +27,11 @@ In the conf dir, there should be several files:
 ### Setting up SSL
 Azkaban uses SSL socket connectors, which means a keystore will have to be available. You call follow the steps provided at this link ([http://docs.codehaus.org/display/JETTY/How+to+configure+SSL](http://docs.codehaus.org/display/JETTY/How+to+configure+SSL)) to create one.
 Once a keystore file has been created, Azkaban must be given its location. Within _azkaban.properties_, the following properties should be overridden.
-`jetty.keystore=keystore
-jetty.password=password
-jetty.keypassword=password
-jetty.truststore=keystore
-jetty.trustpassword=password`
+* `jetty.keystore=keystore`
+* `jetty.password=password`
+* `jetty.keypassword=password'
+* `jetty.truststore=keystore'
+* `jetty.trustpassword=password'
 
 ### Setting up the User Manager
 Azkaban has authentication and authorization
