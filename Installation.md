@@ -22,11 +22,16 @@ This jar will be needed for both the web server and the executor server.
 In the conf dir, there should be several files:
 * **azkaban.properties** - Used by azkaban for runtime paramaters
 * **global.properties** - Global static parameters that will be passed to every job that is run.
-* **azkaban-users.xml** - Used to add users and roles for authentication. This is not used unless XmlUserManager is set up.
+* **azkaban-users.xml** - Used to add users and roles for authentication. This file is not used if the XmLUserManager is not set up to use it.
 
 ### Setting up SSL
 Azkaban uses SSL socket connectors, which means a keystore will have to be available. You call follow the steps provided at this link ([http://docs.codehaus.org/display/JETTY/How+to+configure+SSL](http://docs.codehaus.org/display/JETTY/How+to+configure+SSL)) to create one.
-Once a *keystore* file has been created
+Once a keystore file has been created, Azkaban must be given its location. Within _azkaban.properties_, the following properties should be overridden.
+`jetty.keystore=keystore
+jetty.password=password
+jetty.keypassword=password
+jetty.truststore=keystore
+jetty.trustpassword=password`
 
 ### Setting up the User Manager
-Azkaban has authentication and authro
+Azkaban has authentication and authorization
