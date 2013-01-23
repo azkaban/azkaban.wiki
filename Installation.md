@@ -20,8 +20,8 @@ This jar will be needed for both the web server and the executor server.
 2. Copy the jdbc jar into _./extlib_ directory. Azkaban will automatically look to this directory for external (non-distributed) jars.
 
 In the conf dir, there should be several files:
-* **azkaban.properties** - Used by azkaban for runtime paramaters
-* **global.properties** - Global static parameters that will be passed to every job that is run.
+* **azkaban.properties** - Used by Azkaban for runtime paramaters
+* **global.properties** - Global static properties that are passed as shared properties to every workflow and job.
 * **azkaban-users.xml** - Used to add users and roles for authentication. This file is not used if the XmLUserManager is not set up to use it.
 
 ### Setting up SSL
@@ -33,5 +33,12 @@ Once a keystore file has been created, Azkaban must be given its location and pa
 * `jetty.truststore=keystore`
 * `jetty.trustpassword=password`
 
-### Setting up the User Manager
-Azkaban has authentication and authorization
+### Setting up the UserManager
+Azkaban uses the UserManager to provide authentication and user roles.
+By default, Azkaban includes and uses the _XmlUserManager_ which gets username/passwords and roles from the _azkaban-users.xml_ as can be seen in the _azkaban.properties_ file.
+* `user.manager.class=azkaban.user.XmlUserManager`
+* `user.manager.xml.file=conf/azkaban-users.xml`
+`<azkaban-users>
+            <user username="azkaban" password="azkaban" roles="admin" groups="azkaban"/>
+            <role name="admin" permissions="ADMIN" />
+</azkaban-users>`
