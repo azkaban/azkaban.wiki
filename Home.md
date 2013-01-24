@@ -14,7 +14,7 @@ Here are a few listed features:
 * Logging and auditing of workflow and jobs
 
 ### Wiki Navigation
-[Download Packages](Download Packages) - To download the latest Azkaban
+[Download Packages](wiki/Download-Packages) - To download the latest Azkaban
 
 ### How we use it?
 Azkaban has been running at LinkedIn since 2009. 
