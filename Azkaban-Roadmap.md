@@ -1,8 +1,13 @@
 # Near-term
 
+## 2.6
+
 * Azkaban DSL and Gradle Plugin
 * Clean up and improve existing tests
 * Gradle-ize azkaban-plugins
+
+## 2.7
+
 * Operationalization tooling and improved monitoring
 * Improve scalability with multiple executors
 
