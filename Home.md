@@ -1,6 +1,6 @@
-**Welcome to the Azkaban2 Wiki!**
+**Welcome to the Azkaban3 Wiki!**
 
-Azkaban2 is a batch workflow job scheduler. It is the successor of the original Azkaban. Often times there is a need to run a set of jobs and processes in a particular order within a workflow. Azkaban will resolve these job dependencies and provide an easy to use web user interface to maintain and track your workflows.
+Azkaban3 is a batch workflow job scheduler. It is the successor of the original Azkaban. Often times there is a need to run a set of jobs and processes in a particular order within a workflow. Azkaban will resolve these job dependencies and provide an easy to use web user interface to maintain and track your workflows.
 
 Here are a few listed features:
 * Web UI
