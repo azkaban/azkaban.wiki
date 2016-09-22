@@ -7,7 +7,9 @@ The new scheduling feature will allow greater flexibility in scheduling a flow. 
 Users are able to define cron expression based on [Quartz Cron](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html) syntax in the new Schedule UI. 5 cron fields are specified: Minutes, Hours, Day of Month, Month, Day of Week. Since **Second** is not supported in Azkaban, we tagged a static "0" to the most left of the cron text box below. When one field is changed by user, the Cron text box will immediately reflect the updated expression. 
 
 The bottom panel displays the next 10 triggered timestamp based on the current time and cron expression.
-![](http://kunkun.space/schedule.jpg)
+![NewScheduleUI](http://kunkun.space/schedule.jpg)
+
+
 ## Consistent local time after a daylight saving time change
 
 Existing schedules will continue with their old behavior. The scheduled time moves by an hour after a DST change. Since our data ingestion and reporting are based on the pacific time, this time shift causes us to either miss input data or delay the result. 
