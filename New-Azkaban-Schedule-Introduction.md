@@ -4,4 +4,4 @@ The new scheduling feature will allow greater flexibility in scheduling a flow. 
 
 ## Usage
 
-Users are able to define cron expression based on [Quartz Cron](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html) syntax. Users can set 5 cron fields: Minutes, Hours, Day of Month, Month, Day of Week. 
+Users are able to define cron expression based on [Quartz Cron](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html) syntax. Users can set 5 cron fields: Minutes, Hours, Day of Month, Month, Day of Week. Since **Second** is not supported in Azkaban, we tagged a static "0" to the most left of the cron text box below, that is to say, it is always 0th second. When one field is changed, the Cron text box will immediately reflect the updated expression. The bottom panel display the next 10 triggered time stamp based on the current time and cron expression.
