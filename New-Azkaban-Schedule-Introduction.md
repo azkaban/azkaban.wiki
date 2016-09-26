@@ -21,4 +21,4 @@ The new implementation will keep the schedule consistent after a daylight saving
 
 When daylight saving time starts (  e.g. March 12, 2017 ),  the pacific local time will jump from 1:59:59AM to 3:00:00AM. Scheduled Jobs using the new UI between 2AM and 3AM that day will be skipped. There is no issue when when daylight saving time ends. If this is a concern, you may avoid scheduling jobs during that time period or manually run the skipped job.
 
-#### if Azkaban server's timezone runs under UTC, users will not be able to see DST changes, and no skipping will occur.
+#### if Azkaban server runs under UTC Timezone, users are not able to see DST changes, and no skipping will occur.
