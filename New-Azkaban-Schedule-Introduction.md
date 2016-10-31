@@ -10,7 +10,7 @@ The bottom panel displays the next 10 triggered timestamp based on the current t
 ![NewScheduleUI](http://kunkun.space/schedule.jpg)
 
 ### Quartz Cron Syntax Warning:
-Currently Quartz doesn't support specifying both a day-of-week (DOW) and a day-of-month (DOM) value. That is to say, **?** must exist at least one of DOW and DOM fields.
+Currently Quartz doesn't support specifying both a day-of-week (DOW) and a day-of-month (DOM) value. That is to say, **?** must exist at least one of DOW and DOM fields. See [Quartz Documentation](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html#notes).
 
 ## Consistent local time after a daylight saving time change
 
