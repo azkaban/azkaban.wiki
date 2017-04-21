@@ -1,4 +1,4 @@
-Like in the original azkaban, Azkaban2 also does parameter substitution for user config files.
+Like in the original azkaban, Azkaban also does parameter substitution for user config files.
 
 ## Syntax:
 In any of your .job file or .properties file, if you have 
