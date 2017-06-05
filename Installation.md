@@ -46,7 +46,7 @@ The following is an example of the contents of the _azkaban-users.xml_ file.
 	<azkaban-users>    
 		<user username="azkaban" password="azkaban" roles="admin" groups="azkaban"/>    
 		<role name="admin" permissions="ADMIN" />    
-	</azkaban-user>    
+	</azkaban-users>    
 ````
 It is possible to override the UserManager to use other methods of authentication (i.e. DB, JNDI, Ldap etc) by including your own implementation of the _azkaban.user.UserManager_ interface and changing the _user.manager.class_ property.
 
