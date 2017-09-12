@@ -15,6 +15,7 @@
 * Flow to Flow dependency
 * Better tooling for testing and remote executions
 * Scheduler improvements - Multi cron + End date for a schedule
+* Resource Isolation
 
 # Future ideas
 
