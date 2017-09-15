@@ -1,3 +1,9 @@
+# Use Intellij live template to create a slf4j logger
+
+    private static final Logger logger = LoggerFactory.getLogger($CLASS_NAME$.class);$END$
+
+see [the intellij live template help](https://www.jetbrains.com/help/idea/live-templates.html)
+
 # Use intellij to create and update copyright automatically
 
 See the [intellij copyright profile help](https://www.jetbrains.com/help/idea/copyright-profiles.html)
