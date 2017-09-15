@@ -18,4 +18,4 @@ Here is the text to use:
     License for the specific language governing permissions and limitations under
     the License.
 
-Select the "Update copyright" checkbox in the commit changes dialog box.![Screenshot of the commit dialog](https://github.com/azkaban/images/blob/master/Update-copyright-Intelllij-Commit-Dialog-box.png)
+Select the "Update copyright" checkbox in the commit changes dialog box.![Screenshot of the commit dialog](https://github.com/azkaban/azkaban-images/blob/master/Update-copyright-Intelllij-Commit-Dialog-box.png)
