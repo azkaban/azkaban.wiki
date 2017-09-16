@@ -1,3 +1,12 @@
+# Run unit tests in Intellij
+
+You can run and debug unit tests directly in Intellij.
+
+Some unit tests e.g. the tests that rely on the test files in the test module, require the working directory to be set to the module directory. 
+
+To make it easier, you may set the default junit working directory to the module directory.
+See [this article](https://intellij-support.jetbrains.com/hc/en-us/community/posts/206245939-How-can-I-set-defaults-for-test-configurations-) for instructions.
+
 # Use Intellij live template to create a slf4j logger
 
     private static final Logger logger = LoggerFactory.getLogger($CLASS_NAME$.class);$END$
