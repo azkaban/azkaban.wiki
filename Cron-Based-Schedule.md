@@ -7,7 +7,7 @@ The new scheduling feature will allow greater flexibility in scheduling a flow. 
 Users are able to define a cron expression based on [Quartz Cron](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html) syntax in the new Schedule UI. 5 cron fields are specified: Minutes, Hours, Day of Month, Month, Day of Week. Since **Second** is not supported in Azkaban, we tagged a static "0" to the most left of the cron text box below. When one field is changed by user, the Cron text box will immediately reflect the updated expression. 
 
 The bottom panel displays the next 10 triggered timestamp based on the current time and cron expression.
-![NewScheduleUI](http://kunkun.space/schedule.jpg)
+![NewScheduleUI](https://github.com/azkaban/azkaban-images/blob/master/cron_schedule_example.jpeg)
 
 ### Quartz Cron Syntax Warning:
 Currently Quartz doesn't support specifying both a day-of-week (DOW) and a day-of-month (DOM) value. That is to say, **?** must exist at least one of DOW and DOM fields. See [Quartz Documentation](http://www.quartz-scheduler.org/documentation/quartz-2.x/tutorials/crontrigger.html#notes).
