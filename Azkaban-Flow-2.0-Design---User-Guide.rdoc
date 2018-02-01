@@ -170,3 +170,17 @@ nodes:
         config:
           command: bash ./sample_script.sh
 ```
+
+== Database Requirement
+We introduced the new database table project_flow_files in Flow 2.0 design. It is used to store all the YAML flow files. Before you try uploading project zips with YAML files, make sure to create the new table project_flow_files in your database using below script:
+```
+CREATE TABLE project_flow_files (
+  project_id        INT          NOT NULL,
+  project_version   INT          NOT NULL,
+  flow_name         VARCHAR(128) NOT NULL,
+  flow_version      INT          NOT NULL,
+  modified_time     BIGINT       NOT NULL,
+  flow_file         LONGBLOB,
+  PRIMARY KEY (project_id, project_version, flow_name, flow_version)
+);
+```
