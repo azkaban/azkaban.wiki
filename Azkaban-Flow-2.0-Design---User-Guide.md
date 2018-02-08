@@ -37,6 +37,17 @@ nodes:
  # with one major difference. All custom properties are now clubbed together
  # in a config section in the definition.
  # The first line describes the name of the job
+ - name: AZTest
+   type: noop
+   # The dependsOn section contains the list of parent nodes the current
+   # node depends on
+   dependsOn:
+     - hadoopWC1
+     - NoOpTest1
+     - hive2
+     - java1
+     - jobCommand2
+
  - name: pigWordCount1
    type: pig
    # The config section contains custom arguments or parameters which are
