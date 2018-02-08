@@ -171,7 +171,12 @@ nodes:
           command: bash ./sample_script.sh
 ```
 
-## Database Requirement
+## Sample Flow 2.0 Project Zip
+You can download [Flow20SampleProject.zip](https://github.com/azkaban/azkaban/releases/download/3.41.0/Flow20SampleProject.zip) and try it out on Azkaban!
+<br><br>
+
+## [For Azkaban Admin Only]
+### Database Requirement
 We introduced the new database table project_flow_files in Flow 2.0 design. It is used to store all the YAML flow files. Before you try uploading project zips with YAML files, make sure to create the new table project_flow_files in your database using below script:
 ```
 CREATE TABLE project_flow_files (
@@ -185,5 +190,3 @@ CREATE TABLE project_flow_files (
 );
 ```
 
-## Sample Flow 2.0 Project Zip
-You can download [Flow20SampleProject.zip](https://github.com/azkaban/azkaban/releases/download/3.41.0/Flow20SampleProject.zip) and try it out on Azkaban!
