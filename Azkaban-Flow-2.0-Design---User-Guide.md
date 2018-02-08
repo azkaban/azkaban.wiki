@@ -1,12 +1,12 @@
-= Azkaban Flow 2.0 Design - User Guide
+# Azkaban Flow 2.0 Design - User Guide
 
-== Overview
+## Overview
 The main idea of Flow 2.0 design is to provide the flow level definition which we don’t have within current project structure. Instead of creating multiple .job/.properties files, users can consolidate all .job/.properties files that belong to a given flow into a single flow definition file. The file would be defined in YAML format, which is a much better container for structured data than a properties file. Each project zip would contain multiple flow YAML files and one project YAML file. Flows can be defined within flows in a YAML file, which is known as an embedded flow or a sub-flow.
 
-== Project Structure
+## Project Structure
 A project zip would contain multiple flow YAML files, one project YAML file and optional libraries and source code. 
 
-=== Flow YAML File
+### Flow YAML File
 The basic structure a flow YAML file is as follows:
 * Each flow is defined in a single YAML file.
 * A flow file is named after the flow name. Example: my-flow-name.flow.
@@ -89,7 +89,7 @@ nodes:
    config:
      command: echo "hello world from job_command_2"
 ```
-=== Project YAML File
+### Project YAML File
 A project YAML file is specified with a .project extension. It contains Azkaban flow version. It tells Azkaban how the project files are to be read. `Azkaban-Flow-Version: 2.0` implies it is the new Flow 2.0 design. If the project YAML file does not exist, we just treat it as the existing project structure. 
 
 The project YAML file contains project level properties. For example, user and permission information can be stored in the project YAML file as we move forward to the next design phase. 
@@ -120,7 +120,7 @@ project_root
         └── pig
             └── pig1.pig
 ```
-== Embedded Flow
+## Embedded Flow
 Embedded flows would also be supported in Flow 2.0 design. An embedded flow is basically a  flow with nested sub-flows. The sub-flows could contain name, type, config, dependsOn and nodes sections as the parent flow does. The type of the sub-flow has to be specified as flow in order to be distinguished from a normal job. 
 
 embedded_flow.flow
@@ -171,7 +171,7 @@ nodes:
           command: bash ./sample_script.sh
 ```
 
-== Database Requirement
+## Database Requirement
 We introduced the new database table project_flow_files in Flow 2.0 design. It is used to store all the YAML flow files. Before you try uploading project zips with YAML files, make sure to create the new table project_flow_files in your database using below script:
 ```
 CREATE TABLE project_flow_files (
@@ -184,3 +184,6 @@ CREATE TABLE project_flow_files (
   PRIMARY KEY (project_id, project_version, flow_name, flow_version)
 );
 ```
+
+## Sample Flow 2.0 Project Zip
+You can download [Flow20SampleProject.zip](https://github.com/azkaban/azkaban/releases/download/3.41.0/Flow20SampleProject.zip) and try it out on Azkaban!
