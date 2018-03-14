@@ -132,4 +132,51 @@ We won’t support multiple triggers per flow unless there is a strong requireme
 
 SLA support for trigger-based flow won’t be available for now as it’s an optional feature but requires non-trivial amount of support on flow 2.0 side.
 
+Trigger definition validation
+
+Trigger parameter validation will be performed on uploading a project file. Things to validate includes: max wait mins is a positive integer, schedule is a valid cron expression, dependency name is unique, dependency type is valid, only one trigger is defined, required properties are filled out, specified property is a valid property.
+
+Dependency-related parameter validation needs be performed by dependency plugin when the associated dependency instance is constructed.  For dali dependency, validation includes delay/window is non-negative, view/unit is valid, dali view name is valid, required properties are filled out, specified property is a valid property. If validation fails, the dependency instance will not be constructed successfully and the associated trigger instance will be treated as fail. 
+
+Parameters in bold are validated on upload time, non-bold on dependency instance creation time.
+
+Trigger:
+**  schedule: <-00:00 every day->**
+  **dependencies:**
+   **name: dep1**
+   **type: dali-dataset**
+   params: 
+   view : test
+**   name: dep2**
+   **type: dali-dataset**
+   params: 
+   view : test 
+
+Trigger/Dependency instance
+
+A trigger instance and its dependency instances will be created on scheduled trigger start time. The trigger instance will wait until all dependency instances are available, at which point a new flow instance is created, or the maximum allowed wait time is exceeded. Once successfully created, trigger instance will equipped with an UUID to identify itself, initial status as running, and a list of dependency instances whose status are running as well.
+
+Trigger instance can be cancelled manually by user, by timeout when max waiting time is exceeded, or by internal dependency failure. 
+
+Trigger/Dependency instance has following status(Running, Cancelling, Cancelled, Succeeded). 
+Here is the illustration of each status:
+
+
+
+# Dependency/Trigger Instance
+Running
+The instance is waiting for data to be available
+Cancelling
+The instance is being cancelled
+Cancelled
+The instance is cancelled successfully
+Succeeded
+Instance successfully detects the data availability within the timeout
+
+Since trigger instance is nothing but a collection of dependency instances, it doesn’t have variables to keep status, start or endtime, all of which can be quickly inferred from its belonging dependencies’ status, start/endtime, which unburdens us from maintaining extra variables.
+
+Dependency Instance status transition diagram:
+
+
+
 
