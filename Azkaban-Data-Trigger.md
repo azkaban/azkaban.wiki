@@ -48,7 +48,10 @@ Facilitate future enhancements such as moving flow execution to YARN, non-schedu
 
 Conceptually it’s cleaner to separate flow waiting from flow execution so that flow running time and flow monitoring can be handled easily.
 
-Expressing trigger at flow level will be supported via Flow 2.0 definition. Flow config file will have a trigger definition as below:
+Expressing trigger at flow level will be supported via Flow 2.0 definition.
+
+Flow config file will have a trigger definition as below:
+
 flow.cfg
 ---
 # This section defines a trigger
@@ -81,4 +84,52 @@ jobs:
         param.inData: /tmp/wordcountpigin
         param.inDataLocal: data/testText
         param.outData: /tmp/wordcountpigout
+
+Trigger definition
+Following subsections construct definition of a trigger:
+Max.wait.mins(optional): A positive value denoting maximum time to wait for all dependencies to be available before cancelling the trigger. Please note this is the minimum amount of time AZ will wait before cancelling the trigger, and AZ will strive but not guaranteed to be exact on time. 
+If not specified, a long enough default value(e.x. 10 days) will be imposed by Azkaban to prevent wastage of system resource and trigger’s indefinite waiting. If user-specified timeout is higher than the system default value, AZ will use the default value and prompt user when uploading the project.
+
+Schedule(Required): schedule to run a trigger 
+
+Dependencies(Optional): Data dependencies to wait for before triggering a flow. All of specified dependencies need to be available to trigger a flow. If specified, it must be followed by one or multiple dependency definition including:
+
+name(required): a name to identify the dependency definition which must be unique at flow level. The name will be used to differentiate multiple dependencies within same trigger instance.
+
+type(required): Possible type includes: dali-dataset, MySQL-dataset which should be consistent with the legitimate type defined by dependency plugin developer.
+
+params(optional): If specified it must followed by one or more params definition.  Dependency plugin developer need to define the parameter validation rule.
+
+# Why does the trigger need to be scheduled if they are designed to run only when the data is ready?
+
+The main reason is to provide the reference time ( the scheduled start time ) to allow the system to translate the user provided parameters to a start time and end time parameters to define a data set.
+
+
+# Misc
+
+Trigger definition can only be changed by (re)uploading the project zip containing that flow config file. CRUD on trigger definition from UI/API is not supported in V1. Supporting this requires collaboration with flow 2.0. 
+
+Duplicate dependency name is disallowed at flow level and user will get error message when uploading flow config as such.
+
+Duplicate combination of dependency type and parameters is disallowed and user will get error message when uploading flow config as such. Below is an example of invalid trigger where dep1 and dep2 are of same type and parameters except the name.
+Trigger:
+  schedule: <-00:00 every day->
+  dependencies:
+   name: dep1
+   type: dali-dataset
+   params: 
+   view : test 
+   unit: hourly
+   name: dep2
+   type: dali-dataset
+   params: 
+   view : test 
+
+Trigger without dependency is a regular schedule. Flow will be started on schedule without waiting for any data dependency. 
+Only one trigger per flow is supported. Being said, once a flow is tied with a trigger in the config file, the flow cannot be be scheduled from UI/API.
+
+We won’t support multiple triggers per flow unless there is a strong requirement to do so(e.x. user might want one flow to have two different trigger schedules).
+
+SLA support for trigger-based flow won’t be available for now as it’s an optional feature but requires non-trivial amount of support on flow 2.0 side.
+
 
