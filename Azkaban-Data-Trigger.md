@@ -176,6 +176,69 @@ Instance successfully detects the data availability within the timeout
 Since trigger instance is nothing but a collection of dependency instances, it doesn’t have variables to keep status, start or endtime, all of which can be quickly inferred from its belonging dependencies’ status, start/endtime, which unburdens us from maintaining extra variables.
 
 Dependency Instance status transition diagram:
+![](https://raw.githubusercontent.com/wiki/azkaban/azkaban/trigger_status.jpg)
+
+When trigger instance exceeds the max waiting time or a user issues cancelling to a running trigger instance, its including dependency instances are marked as cancelling. The reason to introduce a transitional cancelling status instead of marking instance as cancelled immediately is it’s still possible for a cancelling status to transited to succeeded. And we want to let dependency itself to decide whether to mark the dependency instance as cancelled or succeed when users request a cancel.
+
+It’s also up to dependency to decide whether to cancel the dependency if external failure happens. E.x, HDFS dependency, hdfs cli might not be working during the dependency instance is running. The dependency can either cancel the instance after several retries or keep waiting until the partition check is back to work or max wait time is exceeded. But for non-recoverable cases like MySQL username becomes invalid, the dependency could choose to cancel itself early without waiting for timeout.
+
+To differentiate different cases of cancellation, dependency instance will also keep the cancellation cause - manual(cancelled by user), timeout(cancelled due to timeout), failure(cancelled due to dependency failure), cascading(cancelled due to other dependency instances’ cancellation).
+
+
+Misc
+
+We will support cancelling a trigger instance from UI/API. It’s not desirable to have users who want to cancel a flow execution wait for the completion of its trigger instance. 
+Cancelling a dependency instance is not supported. The result of a dependency instance being cancelled is entire trigger instance being cancelled, so it makes no sense to cancel the individual dependency instance given cancelling trigger is already supported.
+Cancelling a trigger instance is only permitted by project admin or users with “execute” permission.
+Dependency/Trigger Status includes: running, cancelling, cancelled, succeeded. There’s no waiting status for dependency and trigger. Trigger/dependency instance is initialized as running or cancelled status.
+Users are allowed to manually execute flow tied with a trigger or override its execution option in one off manner. It’s reasonable for users to disable jobs requiring data dependendencies and run the rest part of workflow.
+We won’t support overriding execution option,  failure options, flow parameters from UI/API on triggered-based flow in a persistent manager. In the future, execution option such as failure/concurrent options, jobs to be disabled will be configurable from flow 2.0. 
+Trigger-based flow will only use default concurrent option(skip execution if same flow is already running) and default failure option(finishes only the currently running job. It will not start any new jobs).
+Trigger instance is allowed to run concurrently. It doesn’t hurt to have trigger run concurrently as long as the flow is not allowed to run in parallel. For simplicity, unlike flow execution which offers three concurrent options(see image below), this is the only concurrent option we will provide for trigger.
+![](https://raw.githubusercontent.com/wiki/azkaban/azkaban/execution_option.png)
+
+When a new project zip is uploaded during running of a trigger, the running trigger instance would pick up the old version of the flow to execute for consistency.
+When a job's properties are changed from UI/API during the running of a trigger instance, the running trigger instance would pick up the latest prop version of the flow to be triggered.
+Deletion of a project will automatically remove all of its associated schedules and go through even though associated trigger instances or flows are running. Current behavior of Azkaban is to disallow any project deletion while the project contains any flow currently being scheduled or running. User needs to remove associated schedules first and wait for all associated flows to finish or cancel any running flows in order to delete the project. However if schedule info is part of the project zip, it’s impossible for user to unschedule without removing the project which becomes a deadlock scenario. 
+Unlike current AZ flow execution history which always shows the latest flow properties even for past executions, trigger execution history will support historic versioned properties. 
+
+Dependency plugin interface
+We will implement data dependency interface and keep interface code inside main Azkaban open source repo and allow both internal and OSS developers to implement the interface for their own dependency type as plugin. 
+
+
+DependencyInstanceContext and DependencyCheck are the two interfaces provided by Azkaban to be implemented by plugin developers.
+
+interface DependencyInstanceContext
+The implementing class should hold context pertaining to a particular dependency instance
+void cancel() cancel the instance.
+
+
+
+interface DependencyCheck
+The implementing class should be singleton per dependency type.
+void init(DependencyPluginConfig config) Initialize the dependency plugin with plugin config
+
+DependencyInstanceContext  run(DependencyInstanceConfig config, 
+                               DependencyInstanceRuntimeProps runtimeProps,
+                               DependencyInstanceCallback callback)
+
+Non-blocking run of dependency check, returns context of the running dependency. 
+
+void shutdown()
+Shutdown the dependency plugin. Clean up resource if needed.
+
+
+
+DependencyInstanceCallback and its implementation will be provided by Azkaban.
+
+interface DependencyInstanceCallback
+
+void onSuccess(DependencyInstanceContext depContext)
+action to invoke on Azkaban side when dependency check instance is successfully finished.
+void onCancelled(DependencyInstanceContext depContext)
+action to invoke on Azkaban side when dependency check instance is successfully cancelled.
+
+
 
 
 
