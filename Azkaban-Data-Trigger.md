@@ -203,7 +203,7 @@ Deletion of a project will automatically remove all of its associated schedules 
 Unlike current AZ flow execution history which always shows the latest flow properties even for past executions, trigger execution history will support historic versioned properties. 
 
 # Dependency Plugin Interface
-We will implement data dependency interface and keep interface code inside main Azkaban open source repo and allow OSS developers to implement the interface for their own dependency type as plugin. 
+We will implement data dependency interface and keep interface code inside main Azkaban open source repo and allow OSS developers to implement the interface for their own dependency type as plugin. Developers can implement the exposed set of interface to develop their own dependency type(e.g, HDFS, MySQL, Kafka ...).
 
 **DependencyInstanceContext** and **DependencyCheck** are the two interfaces exposed by Azkaban to be implemented by dependency plugin developers. All necessary interfaces and classes for development of plugin reside in az-flow-trigger-dependency-plugin module.  
 
