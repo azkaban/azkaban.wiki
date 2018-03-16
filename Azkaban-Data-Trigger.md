@@ -202,39 +202,46 @@ Deletion of a project will automatically remove all of its associated schedules 
 
 Unlike current AZ flow execution history which always shows the latest flow properties even for past executions, trigger execution history will support historic versioned properties. 
 
-# Dependency plugin interface
+# Dependency Plugin Interface
 We will implement data dependency interface and keep interface code inside main Azkaban open source repo and allow OSS developers to implement the interface for their own dependency type as plugin. 
 
-**DependencyInstanceContext** and **DependencyCheck** are the two interfaces provided by Azkaban to be implemented by plugin developers. Users need to import az-flow-trigger-dependency-plugin module when developing their plugin.
-
-**interface DependencyInstanceContext**
-The implementing class should hold context pertaining to a particular dependency instance
-void cancel() cancel the instance.
+**DependencyInstanceContext** and **DependencyCheck** are the two interfaces exposed by Azkaban to be implemented by dependency plugin developers. All necessary interfaces and classes for development of plugin reside in az-flow-trigger-dependency-plugin module.  
 
 
-**interface DependencyCheck**
-The implementing class should be singleton per dependency type.
-void init(DependencyPluginConfig config) Initialize the dependency plugin with plugin config
+```
+//The implementing class should hold context pertaining to a particular dependency instance
+interface DependencyInstanceContext {
+    void cancel(); // cancel the instance.
+}
+```
 
-DependencyInstanceContext  run(DependencyInstanceConfig config, 
+```
+//The implementing class should be singleton per dependency type.
+interface DependencyCheck {
+    void init(DependencyPluginConfig config); //Initialize the dependency plugin with plugin config.
+    
+    // Non-blocking run of dependency check, returns context of the running dependency.
+    DependencyInstanceContext  run(DependencyInstanceConfig config, 
                                DependencyInstanceRuntimeProps runtimeProps,
-                               DependencyInstanceCallback callback)
+                               DependencyInstanceCallback callback);
 
-Non-blocking run of dependency check, returns context of the running dependency. 
-
-void shutdown()
-Shutdown the dependency plugin. Clean up resource if needed.
-
-
+     
+    void shutdown(); //Shutdown the dependency plugin. Clean up resource if needed.
+}
+```
 
 DependencyInstanceCallback and its implementation will be provided by Azkaban.
 
-**interface DependencyInstanceCallback**
+```
+interface DependencyInstanceCallback {
 
-void onSuccess(DependencyInstanceContext depContext)
-action to invoke on Azkaban side when dependency check instance is successfully finished.
-void onCancelled(DependencyInstanceContext depContext)
-action to invoke on Azkaban side when dependency check instance is successfully cancelled.
+    void onSuccess(DependencyInstanceContext depContext); // action to invoke on Azkaban side when dependency check instance is successfully finished.
+   
+    void onCancelled(DependencyInstanceContext depContext); // action to invoke on Azkaban side when dependency check instance is successfully cancelled.
+
+}
+
+```
 
 
 
