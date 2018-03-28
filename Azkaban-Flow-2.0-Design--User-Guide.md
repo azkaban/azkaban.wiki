@@ -109,7 +109,7 @@ Following example shows how the project YAML file would look like in the new des
 
 acceptance-test.project
 ```
-Azkaban-Flow-Version: 2.0
+azkaban-flow-version: 2.0
  ...
 ```
 After introducing the new flow YAML file and project YAML file, now we can have a clearer picture of how the project would structure in the new design.
