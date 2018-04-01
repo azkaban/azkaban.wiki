@@ -1,3 +1,5 @@
+If you are new to Azkaban, click [here](https://github.com/azkaban/azkaban/wiki/Getting-started-with-Azkaban-Flow-2.0) to get yourself started with Azkaban Flow 2.0.
+
 ## Overview
 The main idea of Flow 2.0 design is to provide the flow level definition which we don’t have within current project structure. Instead of creating multiple .job/.properties files, users can consolidate all .job/.properties files that belong to a given flow into a single flow definition file. The file would be defined in YAML format, which is a much better container for structured data than a properties file. Each project zip would contain multiple flow YAML files and one project YAML file. Flows can be defined within flows in a YAML file, which is known as an embedded flow or a sub-flow.
 
