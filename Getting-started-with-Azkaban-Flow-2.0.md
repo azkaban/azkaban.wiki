@@ -1,4 +1,4 @@
-# Basics
+## Basics
 Using Azkaban Flow 2.0 can be simple and straightforward. Just start with below severals steps:
 
 ### Step 1: 
@@ -29,7 +29,7 @@ Make sure you have already created a project on Azkaban. (Click to see [How to c
 You can then upload Archive.zip to your project through Web UI.
 Now you can click "Execute Flow" to test your first Flow 2.0 Azkaban project!!!
 
-# Job dependencies
+## Job dependencies
 You might ask, "what if I want to execute a bunch of jobs in sequential order, or one job depending on the others?"<br>
 Well, let me introduce the "dependsOn" section with the same example above. Say I want to run jobA and jobB first. Once they are successful, run jobC. To achieve that, simply list jobA and jobB in the "dependsOn" section of jobC. 
 ```
@@ -53,7 +53,7 @@ nodes:
 ```
 You can zip the new bar.flow and foo.project again and then upload to Azkaban. Try to execute the flow and see the difference.
 
-# Job Config
+## Job Config
 "I want to run Pig script, Hive job, KafkaPushJob and $#%!@@..."<br>
 Azkaban supports many job types. You just need to specify it in "type", and other job-related info goes to "config" section in the format of "key: value" pairs. Here is an example for a Pig job:
 ```
@@ -65,7 +65,7 @@ nodes:
 ```
 You need to write your own pig script and put it in your project zip and then specify the path for the "pig.script" in the config section.
 
-# Flow config
+## Flow config
 Not only can you configure individual jobs, you can also config the flow parameters for the entire flow.
 Simply add a "config" section at the beginning of the foo.flow file. For example:
 ```
@@ -85,7 +85,7 @@ When you execute the flow, the "user.to.proxy" and "failure.emails" flow paramet
 Up till now, you've already mastered how to use your own Azkaban Flow 2.0 project.<br>
 Congratulations!!!
 
-# Want to explore more?
+## Want to explore more?
 If you are interested in the overall design and more complicated examples, click [Azkaban Flow 2.0 Design](https://github.com/azkaban/azkaban/wiki/Azkaban-Flow-2.0-Design--User-Guide)
 
  
