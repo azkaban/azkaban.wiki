@@ -86,7 +86,7 @@ Up till now, you've already mastered how to use your own Azkaban Flow 2.0 projec
 Congratulations!!!
 
 ## Excited to explore more?
-If you are interested in the overall design and more complicated examples, click [Azkaban Flow 2.0 Design](https://github.com/azkaban/azkaban/wiki/Azkaban-Flow-2.0-Design--User-Guide)
+If you are interested in the overall design and more complicated examples, click [Azkaban Flow 2.0 Design](https://github.com/azkaban/azkaban/wiki/Azkaban-Flow-2.0-Design)
 
  
 
