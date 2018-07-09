@@ -1,3 +1,16 @@
+# How to find test failure from the ci log
+
+Download the raw log
+Open in an editor such as intellij:
+
+Use the reg expression
+`Test > \w* FAILED`
+
+E.g.
+
+azkaban.execapp.event.JobCallbackRequestMakerTest > simulateNotOKStatusCodeTest FAILED
+
+
 # Run unit tests in Intellij
 
 You can run and debug unit tests directly in Intellij.
