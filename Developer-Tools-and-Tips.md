@@ -4,7 +4,7 @@ Download the raw log
 Open in an editor such as intellij:
 
 Use the reg expression
-`Test > \w* FAILED`
+`> \w* FAILED`
 
 E.g.
 
