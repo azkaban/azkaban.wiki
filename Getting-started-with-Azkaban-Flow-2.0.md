@@ -85,6 +85,13 @@ When you execute the flow, the "user.to.proxy" and "failure.emails" flow paramet
 Up till now, you've already mastered how to use your own Azkaban Flow 2.0 project.<br>
 Congratulations!!!
 
+## Authoring tools used to generate Flow 2.0 project
+At LinkedIn, we use [Hadoop DSL](https://github.com/linkedin/linkedin-gradle-plugin-for-apache-hadoop) to author flows. Users can switch between Flow 2.0 and existing 1.0 project easily with one flag.
+
+The philosophy of the new flow format is to keep it simple and rely on authoring tools like the Hadoop DSL for more advanced use cases such as code sharing. 
+
+Also, there are many different authoring tools such as Python-based, Java-based and web-based ones to be developed. Feel feel to contribute new tools and share with the open source community.
+
 ## Excited to explore more?
 If you are interested in the overall design and more complicated examples, click [Azkaban Flow 2.0 Design](https://github.com/azkaban/azkaban/wiki/Azkaban-Flow-2.0-Design)
 
