@@ -1,6 +1,6 @@
 * LinkedIn
 * Microsoft
-* FlipKart
+* Flipkart
 * Disney Studios
 * Grub hub
 * LINE (Messenger app from Asia)
