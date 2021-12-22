@@ -7,3 +7,4 @@
 * Zignal Labs
 * Rovio (Angry Birds)
 * [Jumpshot Inc.](https://www.linkedin.com/company/jumpshot/)
+* Alibaba Cloud
